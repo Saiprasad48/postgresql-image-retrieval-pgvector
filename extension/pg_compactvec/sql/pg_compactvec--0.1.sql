@@ -1,0 +1,27 @@
+CREATE OR REPLACE FUNCTION qdist_l2_c(
+    q_embedding SMALLINT[],
+    q_scale DOUBLE PRECISION,
+    query_vec DOUBLE PRECISION[]
+)
+RETURNS DOUBLE PRECISION
+AS 'MODULE_PATHNAME', 'qdist_l2_c'
+LANGUAGE C
+IMMUTABLE
+STRICT
+PARALLEL SAFE;
+
+CREATE OR REPLACE FUNCTION compactvec_topk_c(
+    query_vec DOUBLE PRECISION[],
+    k INTEGER,
+    candidate_k INTEGER
+)
+RETURNS TABLE (
+    image_id INTEGER,
+    label TEXT,
+    path TEXT,
+    approx_distance DOUBLE PRECISION
+)
+AS 'MODULE_PATHNAME', 'compactvec_topk_c'
+LANGUAGE C
+STABLE
+STRICT;

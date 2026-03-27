@@ -1,0 +1,4 @@
+comment = 'Compact vector retrieval with scalar quantization'
+default_version = '0.1'
+module_pathname = '$libdir/pg_compactvec'
+relocatable = true

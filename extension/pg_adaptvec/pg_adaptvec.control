@@ -1,0 +1,4 @@
+comment = 'Adaptive filtered vector retrieval extension'
+default_version = '0.1'
+module_pathname = '$libdir/pg_adaptvec'
+relocatable = true

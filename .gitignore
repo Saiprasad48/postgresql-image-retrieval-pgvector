@@ -1,0 +1,29 @@
+venv/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+results/
+*.parquet
+*.npy
+*.pt
+*.pth
+.DS_Store
+.env
+
+# build artifacts
+*.so
+*.o
+*.bc
+*.a
+*.pc
+
+# python
+__pycache__/
+*.pyc
+
+# vscode
+.vscode/
+
+# OS
+.DS_Store
