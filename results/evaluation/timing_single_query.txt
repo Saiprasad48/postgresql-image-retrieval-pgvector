@@ -1,0 +1,39 @@
+Pager usage is off.
+Timing is on.
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=16074.76..16074.78 rows=5 width=40) (actual time=17338.807..17338.809 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.28 rows=1 width=32) (actual time=1.704..1.705 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..134.80 rows=480 width=32) (actual time=1.704..1.704 rows=1 loops=1)
+   ->  Sort  (cost=16074.48..16199.48 rows=50000 width=40) (actual time=17338.804..17338.805 rows=5 loops=1)
+         Sort Key: ((compact_images.embedding <-> dp_to_halfvec($0)))
+         Sort Method: top-N heapsort  Memory: 25kB
+         ->  Seq Scan on compact_images  (cost=0.00..15244.00 rows=50000 width=40) (actual time=2.865..17309.530 rows=50000 loops=1)
+ Planning Time: 8.784 ms
+ Execution Time: 17341.375 ms
+(10 rows)
+
+Time: 17366.575 ms (00:17.367)
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Function Scan on compactvec_topk_c  (cost=0.28..10.28 rows=1000 width=76) (actual time=837.959..837.960 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.28 rows=1 width=32) (actual time=0.946..0.946 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..134.80 rows=480 width=32) (actual time=0.945..0.945 rows=1 loops=1)
+ Planning Time: 0.097 ms
+ Execution Time: 838.794 ms
+(6 rows)
+
+Time: 839.484 ms
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Function Scan on compactvec_topk_rerank_c  (cost=0.28..10.28 rows=1000 width=84) (actual time=821.163..821.164 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.28 rows=1 width=32) (actual time=0.794..0.795 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..134.80 rows=480 width=32) (actual time=0.793..0.794 rows=1 loops=1)
+ Planning Time: 0.108 ms
+ Execution Time: 821.235 ms
+(6 rows)
+
+Time: 821.768 ms

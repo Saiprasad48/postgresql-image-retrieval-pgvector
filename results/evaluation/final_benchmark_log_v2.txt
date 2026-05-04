@@ -1,0 +1,42 @@
+Loaded 20 evaluation queries
+Running query_id=30, label=airplane
+Running query_id=31, label=airplane
+Running query_id=5, label=automobile
+Running query_id=6, label=automobile
+Running query_id=7, label=bird
+Running query_id=14, label=bird
+Running query_id=10, label=cat
+Running query_id=18, label=cat
+Running query_id=4, label=deer
+Running query_id=11, label=deer
+Running query_id=28, label=dog
+Running query_id=41, label=dog
+Running query_id=1, label=frog
+Running query_id=20, label=frog
+Running query_id=8, label=horse
+Running query_id=12, label=horse
+Running query_id=9, label=ship
+Running query_id=63, label=ship
+Running query_id=2, label=truck
+Running query_id=3, label=truck
+
+Wrote detailed results to: results/evaluation/final_detailed_results_v2.csv
+Wrote summary results to: results/evaluation/final_summary_results_v2.csv
+
+Summary:
+compact_approx       candidate_k=  10 avg_latency=850.35 ms p95=896.97 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx       candidate_k= 100 avg_latency=849.42 ms p95=914.02 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx       candidate_k=  20 avg_latency=859.94 ms p95=889.16 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx       candidate_k= 200 avg_latency=497.84 ms p95=616.98 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx       candidate_k=   5 avg_latency=848.88 ms p95=944.45 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx       candidate_k=  50 avg_latency=856.11 ms p95=962.46 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx       candidate_k= 500 avg_latency=512.79 ms p95=641.22 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank       candidate_k=  10 avg_latency=848.55 ms p95=885.39 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank       candidate_k= 100 avg_latency=855.07 ms p95=916.66 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank       candidate_k=  20 avg_latency=854.52 ms p95=897.98 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank       candidate_k= 200 avg_latency=862.24 ms p95=964.66 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank       candidate_k=   5 avg_latency=855.27 ms p95=907.28 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank       candidate_k=  50 avg_latency=852.77 ms p95=906.71 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank       candidate_k= 500 avg_latency=858.78 ms p95=950.71 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+exact_index_enabled  candidate_k=     avg_latency=271.56 ms p95=287.37 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+exact_no_index       candidate_k=     avg_latency=270.62 ms p95=334.16 ms recall@5=1.000 same_label@5=0.810 top1=1.000

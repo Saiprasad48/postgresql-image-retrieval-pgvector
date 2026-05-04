@@ -1,0 +1,26 @@
+Pager usage is off.
+  representation   |       avg_bytes       
+-------------------+-----------------------
+ embedding_halfvec | 4100.0000000000000000
+(1 row)
+
+           representation            |       avg_bytes       
+-------------------------------------+-----------------------
+ quantized_smallint_array_plus_scale | 2912.1271800000000000
+(1 row)
+
+ images_total_size | compact_images_total_size 
+-------------------+---------------------------
+ 660 MB            | 753 MB
+(1 row)
+
+        object_name        |  size   
+---------------------------+---------
+ idx_images_embedding_hnsw | 391 MB
+ compact_images            | 17 MB
+ images                    | 4160 kB
+ compact_images_pkey       | 2200 kB
+ images_pkey               | 1112 kB
+ idx_compact_images_label  | 504 kB
+(6 rows)
+

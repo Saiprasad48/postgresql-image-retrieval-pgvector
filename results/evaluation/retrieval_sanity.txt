@@ -1,0 +1,33 @@
+Pager usage is off.
+ image_id | label |        path         
+----------+-------+---------------------
+        1 | frog  | cifar10_train_0.png
+(1 row)
+
+ image_id | label |          path           |    exact_distance     
+----------+-------+-------------------------+-----------------------
+        1 | frog  | cifar10_train_0.png     | 0.0018596377737558631
+    11700 | frog  | cifar10_train_11699.png |     9.590426885274548
+    42080 | frog  | cifar10_train_42079.png |    10.218548414009357
+    11439 | frog  | cifar10_train_11438.png |    10.568938871621423
+    36314 | frog  | cifar10_train_36313.png |    10.708594490953502
+(5 rows)
+
+ image_id | label |          path           |  approx_distance   
+----------+-------+-------------------------+--------------------
+        1 | frog  | cifar10_train_0.png     |                  0
+    11700 | frog  | cifar10_train_11699.png |  9.590493120639866
+    42080 | frog  | cifar10_train_42079.png | 10.218504221270885
+    11439 | frog  | cifar10_train_11438.png | 10.568941402830145
+    36314 | frog  | cifar10_train_36313.png | 10.708642449977543
+(5 rows)
+
+ image_id | label |          path           |  approx_distance   |    exact_distance     
+----------+-------+-------------------------+--------------------+-----------------------
+        1 | frog  | cifar10_train_0.png     |                  0 | 0.0018596377737558631
+    11700 | frog  | cifar10_train_11699.png |  9.590493120639866 |     9.590426885274548
+    42080 | frog  | cifar10_train_42079.png | 10.218504221270885 |    10.218548414009357
+    11439 | frog  | cifar10_train_11438.png | 10.568941402830145 |    10.568938871621423
+    36314 | frog  | cifar10_train_36313.png | 10.708642449977543 |    10.708594490953502
+(5 rows)
+

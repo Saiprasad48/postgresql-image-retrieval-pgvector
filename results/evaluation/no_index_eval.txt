@@ -1,0 +1,78 @@
+Pager usage is off.
+Timing is on.
+ image_id |  label   |         path         
+----------+----------+----------------------
+       30 | airplane | cifar10_train_29.png
+(1 row)
+
+Time: 6.566 ms
+SET
+Time: 0.402 ms
+SET
+Time: 0.097 ms
+SET
+Time: 0.091 ms
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=16074.76..16074.78 rows=5 width=40) (actual time=17421.728..17421.731 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.28 rows=1 width=32) (actual time=1.446..1.448 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..134.80 rows=480 width=32) (actual time=1.444..1.444 rows=1 loops=1)
+   ->  Sort  (cost=16074.48..16199.48 rows=50000 width=40) (actual time=17421.727..17421.728 rows=5 loops=1)
+         Sort Key: ((compact_images.embedding <-> dp_to_halfvec($0)))
+         Sort Method: top-N heapsort  Memory: 25kB
+         ->  Seq Scan on compact_images  (cost=0.00..15244.00 rows=50000 width=40) (actual time=3.102..17392.727 rows=50000 loops=1)
+ Planning Time: 4.107 ms
+ Execution Time: 17424.342 ms
+(10 rows)
+
+Time: 17431.232 ms (00:17.431)
+SET
+Time: 0.144 ms
+SET
+Time: 0.161 ms
+SET
+Time: 0.127 ms
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=16074.76..16074.78 rows=5 width=40) (actual time=16012.950..16012.952 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.28 rows=1 width=32) (actual time=1.505..1.506 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..134.80 rows=480 width=32) (actual time=1.504..1.505 rows=1 loops=1)
+   ->  Sort  (cost=16074.48..16199.48 rows=50000 width=40) (actual time=16012.948..16012.949 rows=5 loops=1)
+         Sort Key: ((compact_images.embedding <-> dp_to_halfvec($0)))
+         Sort Method: top-N heapsort  Memory: 25kB
+         ->  Seq Scan on compact_images  (cost=0.00..15244.00 rows=50000 width=40) (actual time=2.211..15987.081 rows=50000 loops=1)
+ Planning Time: 0.174 ms
+ Execution Time: 16013.012 ms
+(10 rows)
+
+Time: 16013.481 ms (00:16.013)
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Function Scan on compactvec_topk_c  (cost=0.28..10.28 rows=1000 width=76) (actual time=853.770..853.772 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.28 rows=1 width=32) (actual time=0.796..0.797 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..134.80 rows=480 width=32) (actual time=0.796..0.796 rows=1 loops=1)
+ Planning Time: 0.080 ms
+ Execution Time: 854.282 ms
+(6 rows)
+
+Time: 860.429 ms
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Function Scan on compactvec_topk_rerank_c  (cost=0.28..10.28 rows=1000 width=84) (actual time=846.606..846.607 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.28 rows=1 width=32) (actual time=0.786..0.787 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..134.80 rows=480 width=32) (actual time=0.786..0.786 rows=1 loops=1)
+ Planning Time: 0.077 ms
+ Execution Time: 846.645 ms
+(6 rows)
+
+Time: 847.118 ms
+RESET
+Time: 0.218 ms
+RESET
+Time: 0.178 ms
+RESET
+Time: 0.124 ms

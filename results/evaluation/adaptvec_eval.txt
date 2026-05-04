@@ -1,0 +1,42 @@
+Pager usage is off.
+Timing is on.
+ image_id | label |        path         
+----------+-------+---------------------
+        8 | horse | cifar10_train_7.png
+(1 row)
+
+Time: 7.262 ms
+                                                                     QUERY PLAN                                                                     
+----------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2353.98..2353.99 rows=5 width=40) (actual time=888.850..888.853 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..8.00 rows=1 width=32) (actual time=0.022..0.023 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..16.00 rows=2 width=32) (actual time=0.019..0.019 rows=1 loops=1)
+                 Filter: (label = 'horse'::text)
+                 Rows Removed by Filter: 14
+   ->  Sort  (cost=2345.98..2358.60 rows=5048 width=40) (actual time=888.849..888.849 rows=5 loops=1)
+         Sort Key: ((compact_images.embedding <-> $0))
+         Sort Method: top-N heapsort  Memory: 25kB
+         ->  Bitmap Heap Scan on compact_images  (cost=67.41..2262.13 rows=5048 width=40) (actual time=3.569..885.093 rows=5000 loops=1)
+               Recheck Cond: (label = 'horse'::text)
+               Heap Blocks: exact=1478
+               ->  Bitmap Index Scan on idx_compact_images_label  (cost=0.00..66.15 rows=5048 width=0) (actual time=1.881..1.881 rows=5000 loops=1)
+                     Index Cond: (label = 'horse'::text)
+ Planning Time: 1.560 ms
+ Execution Time: 891.052 ms
+(16 rows)
+
+Time: 896.724 ms
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Function Scan on adaptvec_topk_label_c  (cost=8.01..18.01 rows=1000 width=88) (actual time=200.304..200.305 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..8.01 rows=1 width=32) (actual time=0.133..0.134 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..16.01 rows=2 width=32) (actual time=0.129..0.129 rows=1 loops=1)
+                 Filter: (label = 'horse'::text)
+                 Rows Removed by Filter: 14
+ Planning Time: 0.109 ms
+ Execution Time: 203.033 ms
+(8 rows)
+
+Time: 205.337 ms
