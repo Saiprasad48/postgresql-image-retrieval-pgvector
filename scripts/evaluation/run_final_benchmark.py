@@ -19,22 +19,18 @@ DB_CONFIG = {
 
 K = 5
 CANDIDATE_K_VALUES = [5, 10, 20, 50, 100, 200, 500]
-
 RESULT_DIR = "results/evaluation"
 os.makedirs(RESULT_DIR, exist_ok=True)
 
 
 def parse_vector_text(vec_text: str) -> List[float]:
     vec_text = vec_text.strip()
-
     if vec_text.startswith("[") and vec_text.endswith("]"):
         vec_text = vec_text[1:-1]
     elif vec_text.startswith("{") and vec_text.endswith("}"):
         vec_text = vec_text[1:-1]
-
     if not vec_text:
         return []
-
     return [float(x) for x in vec_text.split(",")]
 
 
@@ -81,7 +77,6 @@ def set_index_mode(cur, enabled: bool) -> None:
 
 def main() -> None:
     conn = psycopg2.connect(**DB_CONFIG)
-
     exact_sql = """
         SELECT image_id, label, path,
                embedding <-> dp_to_halfvec(%s::double precision[]) AS distance
@@ -109,9 +104,7 @@ def main() -> None:
         query_rows = cur.fetchall()
 
     print(f"Loaded {len(query_rows)} evaluation queries")
-
     detailed_rows: List[Dict[str, Any]] = []
-
     with conn.cursor() as cur:
         for query_id, query_label, query_path, embedding_text in query_rows:
             query_vec = parse_vector_text(embedding_text)
@@ -263,7 +256,6 @@ def main() -> None:
 
     print(f"\nWrote detailed results to: {detailed_path}")
     print(f"Wrote summary results to: {summary_path}")
-
     print("\nSummary:")
     for row in summary_rows:
         print(
@@ -275,9 +267,7 @@ def main() -> None:
             f"same_label@5={row['avg_same_label_at_5']:.3f} "
             f"top1={row['top1_match_rate']:.3f}"
         )
-
     conn.close()
-
 
 if __name__ == "__main__":
     main()

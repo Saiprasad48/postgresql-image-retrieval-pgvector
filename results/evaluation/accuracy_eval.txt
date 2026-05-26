@@ -1,0 +1,22 @@
+Pager usage is off.
+DROP TABLE
+CREATE TABLE
+INSERT 0 280
+     method     | candidate_k | avg_recall_at_5 | avg_same_label_at_5 | top1_match_rate 
+----------------+-------------+-----------------+---------------------+-----------------
+ compact_approx |           5 |           1.000 |               0.840 |           1.000
+ compact_approx |          10 |           1.000 |               0.840 |           1.000
+ compact_approx |          20 |           1.000 |               0.840 |           1.000
+ compact_approx |          50 |           1.000 |               0.840 |           1.000
+ compact_approx |         100 |           1.000 |               0.840 |           1.000
+ compact_approx |         200 |           1.000 |               0.840 |           1.000
+ compact_approx |         500 |           1.000 |               0.840 |           1.000
+ compact_rerank |           5 |           1.000 |               0.840 |           1.000
+ compact_rerank |          10 |           1.000 |               0.840 |           1.000
+ compact_rerank |          20 |           1.000 |               0.840 |           1.000
+ compact_rerank |          50 |           1.000 |               0.840 |           1.000
+ compact_rerank |         100 |           1.000 |               0.840 |           1.000
+ compact_rerank |         200 |           1.000 |               0.840 |           1.000
+ compact_rerank |         500 |           1.000 |               0.840 |           1.000
+(14 rows)
+

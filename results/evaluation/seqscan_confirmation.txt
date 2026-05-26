@@ -1,0 +1,25 @@
+Pager usage is off.
+                                                        QUERY PLAN                                                         
+---------------------------------------------------------------------------------------------------------------------------
+ Function Scan on compactvec_topk_c  (cost=0.28..10.28 rows=1000 width=76) (actual time=1612.024..1612.025 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.28 rows=1 width=32) (actual time=2.931..2.932 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..134.80 rows=480 width=32) (actual time=2.930..2.930 rows=1 loops=1)
+ Planning Time: 7.077 ms
+ Execution Time: 1612.787 ms
+(6 rows)
+
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3574.51..3574.53 rows=5 width=40) (actual time=413.892..413.895 rows=5 loops=1)
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.03 rows=1 width=32) (actual time=0.005..0.006 rows=1 loops=1)
+           ->  Seq Scan on eval_queries  (cost=0.00..14.80 rows=480 width=32) (actual time=0.004..0.005 rows=1 loops=1)
+   ->  Sort  (cost=3574.48..3699.48 rows=50000 width=40) (actual time=413.891..413.891 rows=5 loops=1)
+         Sort Key: ((compact_images.embedding <-> $0))
+         Sort Method: top-N heapsort  Memory: 25kB
+         ->  Seq Scan on compact_images  (cost=0.00..2744.00 rows=50000 width=40) (actual time=0.120..402.367 rows=50000 loops=1)
+ Planning Time: 0.076 ms
+ Execution Time: 414.856 ms
+(10 rows)
+

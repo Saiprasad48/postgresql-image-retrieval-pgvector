@@ -1,0 +1,5 @@
+method,latency,recall,same_label
+exact_index_enabled,271.56,1.0,0.81
+exact_no_index,270.62,1.0,0.81
+compact_approx_k20,859.94,1.0,0.81
+compact_rerank_k20,854.52,1.0,0.81

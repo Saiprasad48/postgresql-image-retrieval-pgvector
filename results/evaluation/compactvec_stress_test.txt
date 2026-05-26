@@ -1,0 +1,50 @@
+Pager usage is off.
+Timing is on.
+ image_id |  label   |         path         
+----------+----------+----------------------
+       30 | airplane | cifar10_train_29.png
+(1 row)
+
+Time: 0.638 ms
+ image_id |  label   |         path         | exact_distance 
+----------+----------+----------------------+----------------
+       30 | airplane | cifar10_train_29.png |              0
+(1 row)
+
+Time: 1034.828 ms (00:01.035)
+     test      | image_id |  label   |         path         | approx_distance 
+---------------+----------+----------+----------------------+-----------------
+ candidate_k_1 |       30 | airplane | cifar10_train_29.png |               0
+(1 row)
+
+Time: 982.142 ms
+     test      | image_id |  label   |         path         | approx_distance 
+---------------+----------+----------+----------------------+-----------------
+ candidate_k_2 |       30 | airplane | cifar10_train_29.png |               0
+(1 row)
+
+Time: 1224.353 ms (00:01.224)
+     test      | image_id |  label   |         path         | approx_distance 
+---------------+----------+----------+----------------------+-----------------
+ candidate_k_3 |       30 | airplane | cifar10_train_29.png |               0
+(1 row)
+
+Time: 937.468 ms
+         test         | image_id |  label   |         path         | approx_distance |    exact_distance     
+----------------------+----------+----------+----------------------+-----------------+-----------------------
+ rerank_candidate_k_1 |       30 | airplane | cifar10_train_29.png |               0 | 0.0019014666579976142
+(1 row)
+
+Time: 973.015 ms
+         test         | image_id |  label   |         path         | approx_distance |    exact_distance     
+----------------------+----------+----------+----------------------+-----------------+-----------------------
+ rerank_candidate_k_2 |       30 | airplane | cifar10_train_29.png |               0 | 0.0019014666579976142
+(1 row)
+
+Time: 858.176 ms
+         test         | image_id |  label   |         path         | approx_distance |    exact_distance     
+----------------------+----------+----------+----------------------+-----------------+-----------------------
+ rerank_candidate_k_3 |       30 | airplane | cifar10_train_29.png |               0 | 0.0019014666579976142
+(1 row)
+
+Time: 876.535 ms

@@ -1,0 +1,41 @@
+Loaded 20 evaluation queries
+Running query_id=30, label=airplane
+Running query_id=31, label=airplane
+Running query_id=5, label=automobile
+Running query_id=6, label=automobile
+Running query_id=7, label=bird
+Running query_id=14, label=bird
+Running query_id=10, label=cat
+Running query_id=18, label=cat
+Running query_id=4, label=deer
+Running query_id=11, label=deer
+Running query_id=28, label=dog
+Running query_id=41, label=dog
+Running query_id=1, label=frog
+Running query_id=20, label=frog
+Running query_id=8, label=horse
+Running query_id=12, label=horse
+Running query_id=9, label=ship
+Running query_id=63, label=ship
+Running query_id=2, label=truck
+Running query_id=3, label=truck
+
+Wrote detailed results to: results/evaluation/final_detailed_results.csv
+Wrote summary results to: results/evaluation/final_summary_results.csv
+
+Summary:
+compact_approx     candidate_k=  10 avg_latency=834.95 ms p95=855.72 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx     candidate_k= 100 avg_latency=822.10 ms p95=857.83 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx     candidate_k=  20 avg_latency=830.47 ms p95=840.25 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx     candidate_k= 200 avg_latency=472.21 ms p95=497.10 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx     candidate_k=   5 avg_latency=840.89 ms p95=873.90 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx     candidate_k=  50 avg_latency=833.44 ms p95=843.59 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_approx     candidate_k= 500 avg_latency=487.92 ms p95=510.62 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank     candidate_k=  10 avg_latency=828.85 ms p95=860.12 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank     candidate_k= 100 avg_latency=830.11 ms p95=853.51 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank     candidate_k=  20 avg_latency=827.84 ms p95=840.43 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank     candidate_k= 200 avg_latency=827.14 ms p95=871.22 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank     candidate_k=   5 avg_latency=835.99 ms p95=859.95 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank     candidate_k=  50 avg_latency=837.00 ms p95=918.10 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+compact_rerank     candidate_k= 500 avg_latency=829.55 ms p95=866.13 ms recall@5=1.000 same_label@5=0.810 top1=1.000
+exact_pgvector     candidate_k=     avg_latency=296.92 ms p95=274.63 ms recall@5=1.000 same_label@5=0.810 top1=1.000
